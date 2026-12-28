@@ -1,0 +1,44 @@
+/* TIDEPOST Design System Tokens — Split-Complementary 60 / 30 / 10 */
+:root {
+  /* 60% Dominant: Deep Prussian Harbour Slate */
+  --slate-abyss: #10202e;
+  --slate-deep: #172a3a;
+  --slate-mid: #1d3547;
+  --slate-soft: #2c4a60;
+  --slate-mist: #466575;
+
+  /* 30% Secondary: Warm Washi Ivory & Sea Fog */
+  --washi: #ede4d0;
+  --washi-dim: #d9cdb4;
+  --washi-deep: #bfb195;
+  --fog: #8fa7a8;
+  --fog-soft: rgba(237, 228, 208, 0.16);
+  --ink: #1b2c3b;
+  --ink-muted: #4b5c69;
+
+  /* 10% Action Accent: Carved Vermilion Stamp Seal */
+  --vermilion: #d94b30;
+  --vermilion-hi: #ea5d40;
+  --vermilion-lo: #b4361f;
+
+  /* Functional In-World Light Accent: Brass Lantern Amber */
+  --amber: #f2a93b;
+  --amber-soft: rgba(242, 169, 59, 0.24);
+
+  /* Typography Stacks (100% offline-safe editorial pairing) */
+  --font-display: 'Iowan Old Style', 'Palatino Linotype', 'Book Antiqua', Georgia, serif;
+  --font-ui: 'Avenir Next', 'Optima', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', 'Menlo', 'SF Mono', Consolas, monospace;
+
+  /* Radii & Motion */
+  --ease-silk: cubic-bezier(0.22, 0.72, 0.24, 1);
+  --shadow-print: 0 18px 46px rgba(9, 19, 28, 0.44);
+  --border-hair: 1px solid rgba(237, 228, 208, 0.28);
+
+  /* Notched maritime ticket clip shape */
+  --ticket-clip: polygon(
+    11px 0, calc(100% - 11px) 0, 100% 11px,
+    100% calc(100% - 11px), calc(100% - 11px) 100%, 11px 100%,
+    0 calc(100% - 11px), 0 11px
+  );
+}
