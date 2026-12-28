@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 88 88" width="88" height="88">
+  <rect width="88" height="88" rx="4" fill="#21384B" /><circle cx="44" cy="44" r="35" fill="#F2A93B" opacity="0.10" />
+  <rect x="3" y="3" width="82" height="82" rx="2" fill="none" stroke="#EDE4D0" stroke-width="1.1" opacity="0.45" />
+  <path d="M22,29 Q19,21 23,15 M30,24 Q28,17 31,12" fill="none" stroke="#EDE4D0" stroke-width="1.5" opacity="0.45" stroke-linecap="round" />
+  <path d="M16,84 C19,61 32,55 44,55 C56,55 69,61 72,84 Z" fill="#EDE4D0" stroke="#1E3344" stroke-width="1.2" />
+  <path d="M29,60 L34,84 M59,60 L54,84" stroke="#D94B30" stroke-width="3" />
+  <circle cx="44" cy="21" r="8" fill="#1F2B36" />
+  <line x1="33" y1="18" x2="55" y2="25" stroke="#D94B30" stroke-width="2" stroke-linecap="round" />
+  <circle cx="44" cy="39" r="15" fill="#E6C7A8" />
+  <path d="M29,37 C31,24 57,24 59,37 C53,30 35,30 29,37 Z" fill="#1F2B36" />
+  <path d="M37,39 Q39,37 41,39 M47,39 Q49,37 51,39" fill="none" stroke="#1F2B36" stroke-width="1.5" stroke-linecap="round" />
+  <path d="M39,46 Q44,51 49,46" fill="none" stroke="#9A4535" stroke-width="1.4" stroke-linecap="round" />
+</svg>
