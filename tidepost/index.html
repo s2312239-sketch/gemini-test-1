@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no" />
+  <title>TIDEPOST — The Last Light Boat</title>
+  <link rel="stylesheet" href="css/tokens.css" />
+  <link rel="stylesheet" href="css/main.css" />
+</head>
+<body>
+  <canvas id="gameCanvas" aria-label="Tidepost harbour sailing canvas"></canvas>
+
+  <!-- Title Overlay (Strict 90/10 visual hierarchy: Slate + Washi 90%, Vermilion CTA 10%) -->
+  <main id="titleOverlay" class="title-screen" aria-label="Title screen">
+    <div class="title-inner">
+      <section class="title-copy">
+        <p class="coord-tag">HARBOUR CROSSING &middot; 22&deg;13&prime;N 114&deg;15&prime;E</p>
+        <div class="wordmark-row">
+          <h1 class="wordmark">TIDEPOST</h1>
+          <img src="assets/stamp-seal.svg" alt="Tide Mail seal" class="seal-chop" />
+        </div>
+        <p class="tagline">Seven unspoken letters before the outer cove seals.</p>
+
+        <div class="cta-row">
+          <button id="btnStart" class="btn-ticket" type="button">
+            <span class="btn-ticket-inner">
+              <img src="assets/icons/oar.svg" alt="" class="btn-oar-icon" />
+              <span>SET SAIL</span>
+            </span>
+          </button>
+        </div>
+
+        <div class="secondary-actions">
+          <button id="btnTitleJournal" class="btn-porthole-label" type="button">
+            <img src="assets/icons/letter.svg" alt="" class="ico-sm" />
+            <span>Letters Ledger</span>
+          </button>
+          <button id="btnTitleSound" class="btn-porthole" type="button" aria-label="Toggle sound">
+            <img id="iconTitleSound" src="assets/icons/bell.svg" alt="" class="ico-sm" />
+          </button>
+        </div>
+
+        <p class="key-strip"><span>WASD / Arrows</span> steer &middot; <span>Space</span> strong oar &middot; <span>Mouse / Touch</span> glide</p>
+      </section>
+
+      <aside class="title-stage" aria-hidden="true">
+        <div class="postcard-frame">
+          <img src="assets/hero-emblem.svg" alt="A-Koi and Mo in the cedar sampan" class="hero-svg" />
+          <div class="postcard-caption">
+            <span>A-KOI &amp; M&#332;</span>
+            <span>CEDAR SKIFF NO. 4</span>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <!-- Minimal Diegetic HUD -->
+  <header id="hud" class="hud hidden" aria-live="polite">
+    <div class="hud-left">
+      <div class="hud-chip">
+        <img src="assets/icons/letter.svg" alt="" class="ico-sm" />
+        <span id="deliveredCount" class="mono-num">0 / 7</span>
+      </div>
+      <div class="hud-chip oil-chip" title="Bow lantern oil">
+        <span class="oil-label">WICK</span>
+        <span class="oil-track"><span id="oilFill" class="oil-fill"></span></span>
+        <span id="oilPct" class="mono-num">100%</span>
+      </div>
+      <div id="gustIndicator" class="gust-badge hidden">SQUALL</div>
+    </div>
+
+    <div id="pierBadge" class="pier-badge hidden"></div>
+
+    <div class="hud-right">
+      <button id="btnHudJournal" class="btn-porthole" type="button" aria-label="Open letters ledger">
+        <img src="assets/icons/letter.svg" alt="" class="ico-sm" />
+      </button>
+      <button id="btnHudSound" class="btn-porthole" type="button" aria-label="Toggle sound">
+        <img id="iconHudSound" src="assets/icons/bell.svg" alt="" class="ico-sm" />
+      </button>
+      <button id="btnPause" class="btn-porthole" type="button" aria-label="Pause crossing">
+        <img src="assets/icons/pause.svg" alt="" class="ico-sm" />
+      </button>
+    </div>
+  </header>
+
+  <!-- Brass Compass Dial -->
+  <aside id="compassHud" class="compass-hud hidden" aria-label="Harbour bearing">
+    <div class="compass-ring">
+      <span class="compass-n">N</span>
+      <div id="compassNeedle" class="compass-needle"></div>
+      <span class="compass-hub"></span>
+    </div>
+    <div class="compass-meta">
+      <span id="compassDot" class="compass-target">NEXT PIER</span>
+      <span id="compassDist" class="mono-num">-- m</span>
+    </div>
+  </aside>
+
+  <p id="hintBar" class="hint-bar hidden">Follow M&#333;&rsquo;s gaze &amp; amber piers &middot; Ride pale tide ribbons to save lantern oil</p>
+
+  <!-- Delivery Postcard Toast -->
+  <section id="deliveryToast" class="delivery-toast hidden" aria-live="polite">
+    <img id="toastPortrait" src="assets/portraits/cheung.svg" alt="" class="toast-portrait" />
+    <div class="toast-body">
+      <div class="toast-meta">
+        <span id="toastName" class="toast-name"></span>
+        <span id="toastIndex" class="mono-num toast-idx"></span>
+      </div>
+      <div id="toastPier" class="toast-pier"></div>
+      <p id="toastExcerpt" class="toast-excerpt"></p>
+    </div>
+  </section>
+
+  <!-- Letters Ledger Modal -->
+  <div id="journalModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="journalHeading">
+    <div class="paper-card ledger-card">
+      <div class="card-head">
+        <div>
+          <p class="coord-tag dark">POSTAL MANIFEST</p>
+          <h2 id="journalHeading">Evening Mail Satchel</h2>
+        </div>
+        <button id="btnCloseJournal" class="btn-close-tab" type="button" aria-label="Close">&times;</button>
+      </div>
+      <div id="journalList" class="journal-list"></div>
+    </div>
+  </div>
+
+  <!-- Pause Modal -->
+  <div id="pauseModal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="paper-card small-card">
+      <p class="coord-tag dark">DRIFTING AT ANCHOR</p>
+      <h2>Crossing Paused</h2>
+      <p class="card-sub">The rain will wait for your oar.</p>
+      <div class="modal-actions">
+        <button id="btnResume" class="btn-ticket compact" type="button">
+          <span class="btn-ticket-inner"><span>RESUME</span></span>
+        </button>
+        <button id="btnPauseRestart" class="btn-ghost-dark" type="button">Restart from Slipway Four</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- End / Dawn Modal -->
+  <div id="endModal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="paper-card end-card">
+      <img id="endSeal" src="assets/stamp-seal.svg" alt="" class="end-seal" />
+      <p id="endKicker" class="coord-tag dark">HARBOUR LOG</p>
+      <h2 id="endTitle">Every Window Lit</h2>
+      <p id="endSubtitle" class="card-sub"></p>
+      <div class="end-stats">
+        <div><span>DELIVERED</span><strong id="endStatDelivered" class="mono-num">7 / 7</strong></div>
+        <div><span>CROSSING</span><strong id="endStatTime" class="mono-num">0:00</strong></div>
+        <div><span>BEST LOG</span><strong id="endStatBest" class="mono-num">--:--</strong></div>
+      </div>
+      <div class="modal-actions">
+        <button id="btnEndSail" class="btn-ticket compact" type="button">
+          <span class="btn-ticket-inner"><span>SAIL AGAIN</span></span>
+        </button>
+        <button id="btnEndFree" class="btn-ghost-dark" type="button">Glide Across the Lit Bay</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/palette.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/physics.js"></script>
+  <script src="js/world.js"></script>
+  <script src="js/characters.js"></script>
+  <script src="js/game.js"></script>
+</body>
+</html>
